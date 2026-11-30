@@ -1,0 +1,26 @@
+# Copie para .github/workflows/claude-security-review.yml
+# Action oficial da Anthropic: https://github.com/anthropics/claude-code-security-review
+# Crie o segredo CLAUDE_API_KEY em Settings → Secrets and variables → Actions.
+# A Action NÃO é protegida contra prompt injection: use só em PRs de pessoas confiáveis
+# e ative "Require approval for all external contributors" em Settings → Actions.
+name: claude-security-review
+
+on:
+  pull_request:
+
+permissions:
+  pull-requests: write   # comentar no PR
+  contents: read
+
+jobs:
+  revisao:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          fetch-depth: 2
+      - uses: anthropics/claude-code-security-review@main
+        with:
+          comment-pr: true
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
