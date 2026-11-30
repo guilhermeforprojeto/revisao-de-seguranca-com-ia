@@ -35,3 +35,19 @@ Revise a segurança seguindo https://github.com/guilhermeforprojeto/revisao-de-s
 ```text
 Corrija as falhas Críticas e Altas do RELATORIO-SEGURANCA.md, uma por commit, com teste quando der. Depois rode as ferramentas de novo e atualize o relatório.
 ```
+
+## Com a skill instalada
+
+```text
+/revisao-seguranca
+```
+
+```text
+/revisao-seguranca src/api/webhooks
+```
+
+## Proteger o servidor depois da revisão
+
+```text
+Seguindo https://github.com/guilhermeforprojeto/revisao-de-seguranca-com-ia (fase 10), me diga qual proteção em produção cabe na minha hospedagem ([cPanel / VPS / container]) e como configurar, sem aplicar nada sem meu OK.
+```
