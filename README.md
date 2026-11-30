@@ -22,6 +22,16 @@ A IA lê o [`AGENTS.md`](AGENTS.md), te pergunta o escopo, pede permissão antes
 
 Outras formas (rápida antes do deploy, só um PR, foco em SaaS ou em IA) em [`prompts/pt-BR.md`](prompts/pt-BR.md).
 
+## Ou instale a skill `/revisao-seguranca`
+
+Versão curta para usar todo dia antes de subir: isolamento entre clientes, login e rotas, webhooks, entrada, uploads, segredos, IA e dependências.
+
+```bash
+npx skills add guilhermeforprojeto/revisao-de-seguranca-com-ia
+```
+
+Ou clone e rode `bash instalar.sh` (Windows: `instalar.ps1`). Depois, no Claude Code: `/revisao-seguranca` ou `/revisao-seguranca src/api`.
+
 ## O que a IA faz
 
 | Fase | O quê | Como |
@@ -35,9 +45,24 @@ Outras formas (rápida antes do deploy, só um PR, foco em SaaS ou em IA) em [`p
 | 6 | Infra e CI | Trivy, GitHub Actions, servidor (só se for VPS) |
 | 7 | Classificar | CVSS 3.1 com vetor e explicação |
 | 8 | Relatório | [`templates/RELATORIO.md`](templates/RELATORIO.md) |
+| 6b | Teste dinâmico | ZAP baseline e Nuclei, **só** no seu ambiente local ou de homologação |
 | 9 | Corrigir | Só com o seu OK, uma falha por commit |
+| 10 | Proteger em produção | WAF, bloqueio de IPs e login na frente de painéis, conforme a hospedagem |
 
 **Revisão rápida** (antes de commit ou deploy): segredos, dependências e injeção, em poucos minutos.
+
+## Tudo num lugar só
+
+Este repositório junta o que está espalhado em listas de "melhores ferramentas de segurança": cada item foi conferido no GitHub e tem o momento certo de usar e o cuidado de cada um em [`FERRAMENTAS.md`](FERRAMENTAS.md).
+
+| Para quê | O que está aqui |
+| --- | --- |
+| Achar falha no código | Gitleaks, OSV-Scanner, Semgrep, Trivy |
+| Skills de revisão para Claude Code | Trail of Bits, `/security-review` oficial da Anthropic, ECC, antigravity-awesome-skills, Jeffallan, BagelHole, Masriyan |
+| Revisar todo PR automaticamente | Action oficial da Anthropic, Gitleaks e Semgrep prontos em [`exemplos/github-actions/`](exemplos/github-actions) |
+| Testar a aplicação rodando | OWASP ZAP, Nuclei |
+| Proteger em produção | Coraza (WAF), CrowdSec (bloqueio de IPs), oauth2-proxy, Cloudflare para quem está em cPanel |
+| Saber como fazer certo | OWASP Cheat Sheet Series, API Security Checklist |
 
 ## Ferramentas e skills
 
@@ -67,6 +92,7 @@ Exemplos de GitHub Actions para Gitleaks e Semgrep em [`exemplos/github-actions/
 
 ## Relacionado
 
+- [ECC (Everything Claude Code)](https://github.com/affaan-m/ECC): pacote completo de fluxo de trabalho. Daqui, copie só as skills de segurança listadas em [`FERRAMENTAS.md`](FERRAMENTAS.md).
 - [seguranca-antes-de-lancar](https://github.com/guilhermeforprojeto/seguranca-antes-de-lancar): checklist curto para o dia do lançamento. Use os dois: este para a revisão funda, aquele para a conferência final.
 
 ## Aviso
